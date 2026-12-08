@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1720"><meta name="description" content="ADAMA — موسوعة صحية عربية مبسطة للتثقيف والوقاية والعادات الصحية.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ADAMA | عضمة</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
@@ -14,7 +14,7 @@
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div class="brand"><div class="logo">ع</div><div><h1>ADAMA</h1><small>عِضمة · افهم صحتك، واهتم بنفسك</small></div></div><div class="top-actions"><button class="btn" id="savedBtn">★ المحفوظات</button><button class="btn" id="fontBtn">A+</button></div></header>
+<header class="top"><div class="brand"><div class="logo">ع</div><div><h1>ADAMA</h1><small>عِضمة · افهم صحتك، واهتم بنفسك</small></div></div><div class="top-actions"><button class="btn primary" id="installAppBtn" type="button">تثبيت التطبيق</button><button class="btn" id="savedBtn">★ المحفوظات</button><button class="btn" id="fontBtn">A+</button></div></header>
 <section class="hero"><div><span class="eyebrow">موسوعة صحة وحياة</span><h2>المعلومة الصحية الصح<br>تبدأ بخطوة بسيطة.</h2><p>دليلك العربي المبسّط لفهم الجسم، والوقاية، والعادات اليومية، والتحاليل والأشعة — بمصادر موثوقة ومن غير تهويل أو تشخيص آلي.</p><button class="btn primary" id="explore">اكتشف الموسوعة ←</button><div class="stats"><div class="stat"><b id="topicCount">—</b><span>موضوعًا تثقيفيًا</span></div><div class="stat"><b>8</b><span>أقسام صحية</span></div><div class="stat"><b>مجاني</b><span>ويعمل دون حساب</span></div></div></div><div class="hero-art">✚</div></section>
 <nav class="nav" id="nav"><button class="active" data-page="home">الرئيسية</button><button data-page="library">الموسوعة</button><button data-page="habits">عاداتي</button><button data-page="tools">أدوات صحية</button><button data-page="sources">المصادر</button><button data-page="about">عن ADAMA</button></nav>
 <main id="homePage"><div class="section-head"><div><h2>ابدأ من هنا</h2><div class="muted">اختار القسم اللي يهمك</div></div></div><div class="grid" id="categoryCards"></div><div class="two"><section class="panel"><h3>⭐ موضوعات مختارة</h3><div id="featured"></div></section><section class="panel"><h3>🧭 قاعدة مهمة</h3><p class="muted">المعلومة هنا للتثقيف، مش بديل عن الكشف الطبي. لو عندك عرض جديد أو مستمر أو قلقان منه، احكي لشخص بالغ موثوق واطلب مساعدة طبيب.</p><div class="callout">في الطوارئ أو الأعراض الشديدة المفاجئة، اطلب المساعدة الطبية العاجلة فورًا.</div></section></div></main>
@@ -160,5 +160,24 @@ document.querySelector("#shareMedicalImage").onclick=async()=>{
  }catch(err){if(err&&err.name!=="AbortError")document.querySelector("#imageShareStatus").textContent="تعذرت المشاركة التلقائية؛ افتح ChatGPT وأرفق الملفات يدويًا.";}
 };
 }
+let deferredInstallPrompt=null;
+const installButton=document.querySelector("#installAppBtn");
+function isStandaloneApp(){return window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true}
+function refreshInstallButton(){if(!installButton)return;installButton.textContent=isStandaloneApp()?"التطبيق مثبت ✓":"تثبيت التطبيق";installButton.disabled=isStandaloneApp()}
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;refreshInstallButton()});
+window.addEventListener("appinstalled",()=>{deferredInstallPrompt=null;refreshInstallButton();});
+if(installButton)installButton.addEventListener("click",async()=>{
+ if(isStandaloneApp()){alert("ADAMA مثبت بالفعل على جهازك.");return;}
+ if(deferredInstallPrompt){
+  deferredInstallPrompt.prompt();
+  const choice=await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt=null;
+  refreshInstallButton();
+  if(choice&&choice.outcome==="accepted")alert("تم بدء تثبيت ADAMA.");
+  return;
+ }
+ alert("لتثبيت ADAMA على أندرويد: افتح القائمة ⋮ في Chrome ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية». إذا لم يظهر الخيار، افتح الرابط في Chrome وحدّث الصفحة وتأكد من اتصال الإنترنت.");
+});
+refreshInstallButton();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script></body></html>
