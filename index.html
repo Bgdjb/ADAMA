@@ -24,12 +24,37 @@
 .status-high{color:#ff9a9f;font-weight:800}.status-low{color:#ffd27b;font-weight:800}.status-normal{color:var(--mint);font-weight:800}
 .report-details summary{cursor:pointer;color:var(--blue);font-weight:700;padding:8px 0}.badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;color:var(--mint);font-size:12px;white-space:nowrap}#reportAnalyzer{margin:12px 0 22px}#reportAnalyzer .section-head{margin-bottom:8px}#reportAnalyzer .section-head h2{margin:2px 0;font-size:23px}
 
+
+/* Friendly visual health cards */
+.health-visual{position:relative;min-height:210px;margin:14px 0 12px;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:radial-gradient(circle at 75% 20%,#65e0c02b,transparent 32%),linear-gradient(120deg,var(--panel2),#183b45);display:flex;align-items:center;justify-content:center}
+.visual-orbit{position:absolute;border:1px solid #8be5d02b;border-radius:50%;width:220px;height:220px}
+.orbit-one{right:8%;top:-100px}.orbit-two{left:5%;bottom:-155px;width:280px;height:280px}
+.visual-cross{position:absolute;right:13%;top:26px;font-size:38px;color:#8de8d0;opacity:.7}
+.visual-report{position:relative;z-index:2;width:190px;padding:14px;border:1px solid #ffffff35;border-radius:16px;background:#f4fbfa;color:#18323b;box-shadow:0 16px 35px #06151a66;transform:rotate(-4deg)}
+.report-top{display:flex;gap:4px;margin-bottom:13px}.report-top span{width:6px;height:6px;border-radius:50%;background:#6ab7aa}
+.report-line{height:6px;background:#d4e4e2;border-radius:8px;margin:7px 0}.report-line.long{width:90%}.report-line.medium{width:62%}
+.report-chart{height:54px;display:flex;align-items:end;gap:7px;padding:6px 9px;margin:10px 0;background:#e9f4f2;border-radius:9px}
+.report-chart i{display:block;flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(#65d7bc,#2f9c9c)}.report-chart i:nth-child(1){height:35%}.report-chart i:nth-child(2){height:65%}.report-chart i:nth-child(3){height:48%}.report-chart i:nth-child(4){height:82%}.report-chart i:nth-child(5){height:56%}.report-chart i:nth-child(6){height:72%}.report-chart i:nth-child(7){height:45%}
+.report-status{display:flex;align-items:center;gap:7px;font-size:10px;color:#315b58}.report-status b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d5f5e8;color:#13805e}
+.visual-float{position:absolute;z-index:3;display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffffff35;border-radius:14px;background:#ffffffeb;font-size:22px;box-shadow:0 8px 20px #06151a44}.float-drop{left:23%;top:36px;transform:rotate(9deg)}.float-heart{right:24%;bottom:27px;color:#e76b86;font-size:27px}
+.visual-caption{position:absolute;bottom:13px;left:15px;display:flex;flex-direction:column;color:#e9fffa;font-size:11px}.visual-caption b{font-size:13px}
+.visual-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0 16px}.visual-benefits>div{display:flex;flex-direction:column;gap:2px;padding:11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,var(--panel2),var(--panel));min-width:0}.benefit-icon{font-size:23px}.visual-benefits b{font-size:12px}.visual-benefits small{font-size:10px;color:var(--muted)}
+@media(max-width:420px){.health-visual{min-height:185px}.visual-report{width:165px}.visual-benefits{gap:6px}.visual-benefits>div{padding:8px}.visual-benefits b{font-size:11px}.visual-caption{left:8px;bottom:8px}}
+
 </style>
 </head>
 <body><div class="wrap">
 <header class="top"><div class="brand"><div class="logo">ع</div><div><h1>ADAMA</h1><small>عِضمة · افهم صحتك، واهتم بنفسك</small></div></div><div class="top-actions"><button class="btn primary" id="installAppBtn" type="button">تثبيت التطبيق</button><select class="theme-select" id="themeSelect" aria-label="اختيار الهوية البصرية"><option value="default">هوية ADAMA</option><option value="ocean">المحيط</option><option value="forest">الغابة</option><option value="lavender">لافندر</option><option value="sand">رملي</option><option value="rose">وردي</option></select><button class="btn" id="savedBtn">★ المحفوظات</button><button class="btn" id="fontBtn">A+</button></div></header>
 <section class="panel" id="reportAnalyzer">
 <div class="section-head"><div><span class="eyebrow">ابدأ من هنا</span><h2>افهم نتيجتك الصحية</h2><div class="muted">ارفع صورة التحليل أو ملف PDF — ونرتب لك الأرقام ببساطة.</div></div><span class="badge">الميزة الرئيسية</span></div>
+<div class="health-visual" aria-label="رسم توضيحي لقراءة تقرير صحي">
+ <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+ <div class="visual-cross">✚</div>
+ <div class="visual-report"><div class="report-top"><span></span><span></span><span></span></div><div class="report-line long"></div><div class="report-line medium"></div><div class="report-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="report-status"><b>✓</b><span>نتيجتك بشكل أوضح</span></div></div>
+ <div class="visual-float float-drop">🩸</div><div class="visual-float float-heart">♡</div>
+ <div class="visual-caption"><b>افهم الأرقام</b><span>بهدوء ومن مصادر موثوقة</span></div>
+</div>
+<div class="visual-benefits"><div><span class="benefit-icon">📄</span><b>ارفع التقرير</b><small>صورة أو PDF</small></div><div><span class="benefit-icon">🔎</span><b>راجع القيم</b><small>وتأكد من الأرقام</small></div><div><span class="benefit-icon">💡</span><b>افهم المعنى</b><small>شرح مختصر وواضح</small></div></div>
 
 <div class="article-actions"><label class="btn primary" for="labUpload">📷 اختر صورة أو PDF</label><input id="labUpload" type="file" accept="image/*,application/pdf" multiple hidden></div>
 <div id="ocrStatus" class="callout" style="margin-top:10px">ارفع التقرير للبدء. راجع الأرقام المستخرجة قبل الاعتماد عليها.</div>
